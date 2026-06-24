@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#08182b"/>
+      <stop offset="1" stop-color="#1a0f33"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" x2="1">
+      <stop offset="0" stop-color="#4db8ff"/>
+      <stop offset="1" stop-color="#70e1ff"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" x2="1">
+      <stop offset="0" stop-color="#b56cff"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="600" rx="38" fill="url(#bg)"/>
+  <g opacity="0.22" stroke="#ffffff" stroke-width="1">
+    <path d="M0 100H900M0 200H900M0 300H900M0 400H900M0 500H900"/>
+    <path d="M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600M800 0V600"/>
+  </g>
+  <text x="60" y="78" fill="#f4f7fb" font-family="Arial" font-size="34" font-weight="700">Performance Efficiency Map</text>
+  <text x="60" y="112" fill="#aab4c3" font-family="Arial" font-size="18">File size, transfer, parsing, power use, and memory constraints</text>
+
+  <g transform="translate(70 170)">
+    <rect x="0" y="0" width="330" height="295" rx="28" fill="rgba(255,255,255,0.07)" stroke="#4db8ff"/>
+    <text x="30" y="48" fill="#4db8ff" font-family="Arial" font-size="22" font-weight="700">XML</text>
+    <text x="30" y="82" fill="#f4f7fb" font-family="Arial" font-size="18">Structured Document Work</text>
+    <g transform="translate(30 120)" font-family="Arial" font-size="16" fill="#d9ecff">
+      <text y="0">• Repeated tags increase size</text>
+      <text y="38">• XPath and XSLT add reuse value</text>
+      <text y="76">• Useful for formal document flow</text>
+      <text y="114">• May fit some parser memory limits</text>
+    </g>
+    <path d="M40 240H290" stroke="#4db8ff" stroke-width="12" stroke-linecap="round" opacity="0.25"/>
+    <path d="M40 240H235" stroke="url(#blue)" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+  </g>
+
+  <g transform="translate(500 170)">
+    <rect x="0" y="0" width="330" height="295" rx="28" fill="rgba(255,255,255,0.07)" stroke="#b56cff"/>
+    <text x="30" y="48" fill="#ffb347" font-family="Arial" font-size="22" font-weight="700">JSON</text>
+    <text x="30" y="82" fill="#f4f7fb" font-family="Arial" font-size="18">Lightweight Exchange Work</text>
+    <g transform="translate(30 120)" font-family="Arial" font-size="16" fill="#f4e6ff">
+      <text y="0">• Compact key-value syntax</text>
+      <text y="38">• Efficient for repeated API calls</text>
+      <text y="76">• Useful for mobile and IoT messages</text>
+      <text y="114">• Smaller payloads often transfer faster</text>
+    </g>
+    <path d="M40 240H290" stroke="#b56cff" stroke-width="12" stroke-linecap="round" opacity="0.25"/>
+    <path d="M40 240H282" stroke="url(#purple)" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+  </g>
+
+  <g transform="translate(411 268)">
+    <circle cx="39" cy="39" r="39" fill="url(#purple)" filter="url(#glow)"/>
+    <text x="39" y="48" fill="#07111f" font-family="Arial" font-size="22" font-weight="900" text-anchor="middle">VS</text>
+  </g>
+
+  <g font-family="Arial" font-size="15" fill="#aab4c3">
+    <text x="72" y="535">Best decision = match format to system workload, not only syntax length.</text>
+  </g>
+</svg>

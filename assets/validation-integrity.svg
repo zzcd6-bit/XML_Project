@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" role="img" aria-label="Data validation flow for XML and JSON">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.5" stop-color="#0d1b38"/>
+      <stop offset="1" stop-color="#23123f"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4db8ff"/>
+      <stop offset="1" stop-color="#b56cff"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb347"/>
+    </marker>
+    <style>
+      .title{font:700 32px Arial, sans-serif;fill:#f4f7fb}.small{font:14px Arial, sans-serif;fill:#aab4c3}.label{font:700 18px Arial, sans-serif;fill:#f4f7fb}.mono{font:14px Consolas, monospace;fill:#d9ecff}.box{fill:#fff;fill-opacity:.065;stroke:#fff;stroke-opacity:.18;stroke-width:2}.rule{fill:#fff;fill-opacity:.08;stroke:#4db8ff;stroke-opacity:.55;stroke-width:2}.json{stroke:#b56cff;stroke-opacity:.6}.arrow{stroke:#ffb347;stroke-width:3;stroke-linecap:round;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="980" height="620" rx="34" fill="url(#bg)"/>
+  <g opacity=".22">
+    <path d="M0 100 H980 M0 200 H980 M0 300 H980 M0 400 H980 M0 500 H980" stroke="#fff"/>
+    <path d="M120 0 V620 M240 0 V620 M360 0 V620 M480 0 V620 M600 0 V620 M720 0 V620 M840 0 V620" stroke="#fff"/>
+  </g>
+  <text x="52" y="62" class="title">Validation &amp; Data Integrity</text>
+  <text x="52" y="94" class="small">Data should pass rules before another system uses it.</text>
+
+  <rect x="62" y="160" width="180" height="96" rx="20" class="box"/>
+  <text x="96" y="198" class="label">1. Data Created</text>
+  <text x="96" y="228" class="small">XML or JSON data</text>
+  <path d="M245 208 C285 208 294 208 334 208" class="arrow"/>
+
+  <rect x="338" y="130" width="304" height="156" rx="24" class="box" filter="url(#glow)"/>
+  <text x="376" y="168" class="label">2. Validation Rules</text>
+  <rect x="374" y="194" width="102" height="44" rx="14" class="rule"/>
+  <text x="403" y="222" class="mono">XSD</text>
+  <rect x="500" y="194" width="102" height="44" rx="14" class="rule json"/>
+  <text x="514" y="222" class="mono">Schema</text>
+  <text x="376" y="262" class="small">Required fields, structure, data types</text>
+  <path d="M646 208 C685 208 696 208 735 208" class="arrow"/>
+
+  <rect x="740" y="160" width="180" height="96" rx="20" class="box"/>
+  <text x="774" y="198" class="label">3. Checked</text>
+  <text x="774" y="228" class="small">Valid or rejected</text>
+
+  <path d="M490 306 L490 380" class="arrow"/>
+  <path d="M424 382 C444 434 490 468 552 382 C520 382 505 365 490 330 C475 365 456 382 424 382Z" fill="url(#shield)" filter="url(#glow)"/>
+  <path d="M458 394 L484 424 L530 374" fill="none" stroke="#07111f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="372" y="520" class="label">4. Safe Processing</text>
+  <text x="316" y="552" class="small">Invalid data is caught earlier, reducing wrong records and system errors.</text>
+</svg>
