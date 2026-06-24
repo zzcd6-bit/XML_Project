@@ -1,17 +1,210 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:complexType name="textBlockListType">
+        <xs:sequence>
+            <xs:element name="paragraph" type="xs:string" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="homeActionsType">
+        <xs:sequence>
+            <xs:element name="action" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:attribute name="href" type="xs:string" use="required"/>
+                    <xs:attribute name="label" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="flowType">
+        <xs:sequence>
+            <xs:element name="step" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="title" type="xs:string"/>
+                        <xs:element name="description" type="xs:string"/>
+                    </xs:sequence>
+                    <xs:attribute name="number" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="homeCardsType">
+        <xs:sequence>
+            <xs:element name="card" maxOccurs="unbounded">
+                <xs:complexType mixed="true">
+                    <xs:attribute name="number" type="xs:string" use="optional"/>
+                    <xs:attribute name="title" type="xs:string" use="required"/>
+                    <xs:attribute name="href" type="xs:string" use="optional"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="comparisonType">
+        <xs:sequence>
+            <xs:element name="factor" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="xml" type="xs:string"/>
+                        <xs:element name="json" type="xs:string"/>
+                    </xs:sequence>
+                    <xs:attribute name="name" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="visualImageType">
+        <xs:attribute name="src" type="xs:string" use="required"/>
+        <xs:attribute name="alt" type="xs:string" use="required"/>
+        <xs:attribute name="caption" type="xs:string" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="highlightsType">
+        <xs:sequence>
+            <xs:element name="highlight" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="title" type="xs:string"/>
+                        <xs:element name="description" type="xs:string"/>
+                    </xs:sequence>
+                    <xs:attribute name="format" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="codeExamplesType">
+        <xs:sequence>
+            <xs:element name="codeExample" maxOccurs="unbounded">
+                <xs:complexType mixed="true">
+                    <xs:attribute name="format" type="xs:string" use="required"/>
+                    <xs:attribute name="title" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="riskExampleType">
+        <xs:sequence>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="scenario" type="xs:string"/>
+            <xs:element name="missingFields">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="field" type="xs:string" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="result" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="metricsType">
+        <xs:sequence>
+            <xs:element name="metric" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="value" type="xs:string"/>
+                        <xs:element name="note" type="xs:string"/>
+                    </xs:sequence>
+                    <xs:attribute name="format" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="analysisBlocksType">
+        <xs:sequence>
+            <xs:element name="block" maxOccurs="unbounded">
+                <xs:complexType mixed="true">
+                    <xs:attribute name="title" type="xs:string" use="required"/>
+                    <xs:attribute name="format" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="useCaseGroupsType">
+        <xs:sequence>
+            <xs:element name="group" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="useCase" maxOccurs="unbounded">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="name" type="xs:string"/>
+                                    <xs:element name="reason" type="xs:string"/>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                    <xs:attribute name="format" type="xs:string" use="required"/>
+                    <xs:attribute name="title" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="formatChoiceTableType">
+        <xs:sequence>
+            <xs:element name="choice" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="reason" type="xs:string"/>
+                    </xs:sequence>
+                    <xs:attribute name="need" type="xs:string" use="required"/>
+                    <xs:attribute name="format" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="decisionGuideType">
+        <xs:sequence>
+            <xs:element name="decision" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:attribute name="question" type="xs:string" use="required"/>
+                    <xs:attribute name="format" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="chooseGuideType">
+        <xs:sequence>
+            <xs:element name="option" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="title" type="xs:string"/>
+                        <xs:element name="description" type="xs:string"/>
+                    </xs:sequence>
+                    <xs:attribute name="format" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
 
     <xs:element name="researchWebsite">
         <xs:complexType>
             <xs:sequence>
-
                 <xs:element name="home">
                     <xs:complexType>
                         <xs:sequence>
                             <xs:element name="mainTitle" type="xs:string"/>
                             <xs:element name="subtitle" type="xs:string"/>
                             <xs:element name="intro" type="xs:string"/>
+                            <xs:element name="introDetails" type="textBlockListType"/>
+                            <xs:element name="homeActions" type="homeActionsType"/>
+                            <xs:element name="technologyFlow" type="flowType"/>
+                            <xs:element name="scopeCards" type="homeCardsType"/>
+                            <xs:element name="requirementCards" type="homeCardsType"/>
+                            <xs:element name="quickComparison" type="comparisonType"/>
+                            <xs:element name="finalNote" type="xs:string"/>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
@@ -27,95 +220,22 @@
                                         <xs:element name="xmlPoint" type="xs:string"/>
                                         <xs:element name="jsonPoint" type="xs:string"/>
                                         <xs:element name="contentHint" type="xs:string"/>
-
-                                        <xs:element name="metrics" minOccurs="0">
-                                            <xs:complexType>
-                                                <xs:sequence>
-                                                    <xs:element name="metric" maxOccurs="unbounded">
-                                                        <xs:complexType>
-                                                            <xs:sequence>
-                                                                <xs:element name="value" type="xs:string"/>
-                                                                <xs:element name="note" type="xs:string"/>
-                                                            </xs:sequence>
-                                                            <xs:attribute name="format" type="xs:string" use="required"/>
-                                                        </xs:complexType>
-                                                    </xs:element>
-                                                </xs:sequence>
-                                            </xs:complexType>
-                                        </xs:element>
-
-                                        <xs:element name="performanceTable" minOccurs="0">
-                                            <xs:complexType>
-                                                <xs:sequence>
-                                                    <xs:element name="factor" maxOccurs="unbounded">
-                                                        <xs:complexType>
-                                                            <xs:sequence>
-                                                                <xs:element name="xml" type="xs:string"/>
-                                                                <xs:element name="json" type="xs:string"/>
-                                                            </xs:sequence>
-                                                            <xs:attribute name="name" type="xs:string" use="required"/>
-                                                        </xs:complexType>
-                                                    </xs:element>
-                                                </xs:sequence>
-                                            </xs:complexType>
-                                        </xs:element>
-
-                                        <xs:element name="useCaseGroups" minOccurs="0">
-                                            <xs:complexType>
-                                                <xs:sequence>
-                                                    <xs:element name="group" maxOccurs="unbounded">
-                                                        <xs:complexType>
-                                                            <xs:sequence>
-                                                                <xs:element name="useCase" maxOccurs="unbounded">
-                                                                    <xs:complexType>
-                                                                        <xs:sequence>
-                                                                            <xs:element name="name" type="xs:string"/>
-                                                                            <xs:element name="reason" type="xs:string"/>
-                                                                        </xs:sequence>
-                                                                    </xs:complexType>
-                                                                </xs:element>
-                                                            </xs:sequence>
-                                                            <xs:attribute name="format" type="xs:string" use="required"/>
-                                                            <xs:attribute name="title" type="xs:string" use="required"/>
-                                                        </xs:complexType>
-                                                    </xs:element>
-                                                </xs:sequence>
-                                            </xs:complexType>
-                                        </xs:element>
-
-                                        <xs:element name="formatChoiceTable" minOccurs="0">
-                                            <xs:complexType>
-                                                <xs:sequence>
-                                                    <xs:element name="choice" maxOccurs="unbounded">
-                                                        <xs:complexType>
-                                                            <xs:sequence>
-                                                                <xs:element name="reason" type="xs:string"/>
-                                                            </xs:sequence>
-                                                            <xs:attribute name="need" type="xs:string" use="required"/>
-                                                            <xs:attribute name="format" type="xs:string" use="required"/>
-                                                        </xs:complexType>
-                                                    </xs:element>
-                                                </xs:sequence>
-                                            </xs:complexType>
-                                        </xs:element>
-
-                                        <xs:element name="decisionGuide" minOccurs="0">
-                                            <xs:complexType>
-                                                <xs:sequence>
-                                                    <xs:element name="decision" maxOccurs="unbounded">
-                                                        <xs:complexType>
-                                                            <xs:attribute name="question" type="xs:string" use="required"/>
-                                                            <xs:attribute name="format" type="xs:string" use="required"/>
-                                                        </xs:complexType>
-                                                    </xs:element>
-                                                </xs:sequence>
-                                            </xs:complexType>
-                                        </xs:element>
-
+                                        <xs:element name="keyMessage" type="xs:string" minOccurs="0"/>
+                                        <xs:element name="visualImage" type="visualImageType" minOccurs="0"/>
+                                        <xs:element name="highlights" type="highlightsType" minOccurs="0"/>
+                                        <xs:element name="codeExamples" type="codeExamplesType" minOccurs="0"/>
+                                        <xs:element name="integrityFlow" type="flowType" minOccurs="0"/>
+                                        <xs:element name="riskExample" type="riskExampleType" minOccurs="0"/>
+                                        <xs:element name="metrics" type="metricsType" minOccurs="0"/>
+                                        <xs:element name="analysisBlocks" type="analysisBlocksType" minOccurs="0"/>
+                                        <xs:element name="performanceTable" type="comparisonType" minOccurs="0"/>
+                                        <xs:element name="useCaseGroups" type="useCaseGroupsType" minOccurs="0"/>
+                                        <xs:element name="formatChoiceTable" type="formatChoiceTableType" minOccurs="0"/>
+                                        <xs:element name="decisionGuide" type="decisionGuideType" minOccurs="0"/>
+                                        <xs:element name="comparisonTable" type="comparisonType" minOccurs="0"/>
+                                        <xs:element name="chooseGuide" type="chooseGuideType" minOccurs="0"/>
                                         <xs:element name="finalInsight" type="xs:string" minOccurs="0"/>
-
                                     </xs:sequence>
-
                                     <xs:attribute name="id" type="xs:string" use="required"/>
                                     <xs:attribute name="number" type="xs:string" use="required"/>
                                 </xs:complexType>
@@ -129,15 +249,23 @@
                         <xs:sequence>
                             <xs:element name="title" type="xs:string"/>
                             <xs:element name="description" type="xs:string"/>
+                            <xs:element name="reference" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="author" type="xs:string"/>
+                                        <xs:element name="year" type="xs:string"/>
+                                        <xs:element name="title" type="xs:string"/>
+                                        <xs:element name="source" type="xs:string"/>
+                                        <xs:element name="url" type="xs:string" minOccurs="0"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="type" type="xs:string" use="required"/>
+                                </xs:complexType>
+                            </xs:element>
                         </xs:sequence>
                     </xs:complexType>
                 </xs:element>
-
             </xs:sequence>
-
             <xs:attribute name="title" type="xs:string" use="required"/>
-
         </xs:complexType>
     </xs:element>
-
 </xs:schema>

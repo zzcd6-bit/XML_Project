@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#08182b"/>
+      <stop offset="1" stop-color="#1a0f33"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" x2="1">
+      <stop offset="0" stop-color="#4db8ff"/>
+      <stop offset="1" stop-color="#70e1ff"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" x2="1">
+      <stop offset="0" stop-color="#b56cff"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="600" rx="38" fill="url(#bg)"/>
+  <g opacity="0.2" stroke="#ffffff" stroke-width="1">
+    <path d="M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600"/>
+    <path d="M0 120H900M0 240H900M0 360H900M0 480H900"/>
+  </g>
+  <text x="60" y="76" fill="#f4f7fb" font-family="Arial" font-size="34" font-weight="700">Real-World Application Map</text>
+  <text x="60" y="110" fill="#aab4c3" font-family="Arial" font-size="18">Different system needs lead to different data format choices</text>
+
+  <g transform="translate(80 170)">
+    <circle cx="145" cy="140" r="118" fill="rgba(77,184,255,0.12)" stroke="#4db8ff" filter="url(#glow)"/>
+    <text x="145" y="125" fill="#4db8ff" font-family="Arial" font-size="34" font-weight="800" text-anchor="middle">XML</text>
+    <text x="145" y="160" fill="#f4f7fb" font-family="Arial" font-size="17" text-anchor="middle">Structure + Validation</text>
+    <g font-family="Arial" font-size="15" fill="#d9ecff">
+      <text x="25" y="310">• Enterprise records</text>
+      <text x="25" y="342">• Product catalogs</text>
+      <text x="25" y="374">• Legal documents</text>
+      <text x="25" y="406">• XPath / XSLT transformation</text>
+    </g>
+  </g>
+
+  <g transform="translate(560 170)">
+    <circle cx="145" cy="140" r="118" fill="rgba(181,108,255,0.13)" stroke="#b56cff" filter="url(#glow)"/>
+    <text x="145" y="125" fill="#ffb347" font-family="Arial" font-size="34" font-weight="800" text-anchor="middle">JSON</text>
+    <text x="145" y="160" fill="#f4f7fb" font-family="Arial" font-size="17" text-anchor="middle">Speed + Flexibility</text>
+    <g font-family="Arial" font-size="15" fill="#f4e6ff">
+      <text x="25" y="310">• REST APIs</text>
+      <text x="25" y="342">• Mobile apps</text>
+      <text x="25" y="374">• IoT updates</text>
+      <text x="25" y="406">• NoSQL document databases</text>
+    </g>
+  </g>
+
+  <g transform="translate(385 260)">
+    <rect x="0" y="0" width="130" height="92" rx="24" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="65" y="38" fill="#f4f7fb" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle">System</text>
+    <text x="65" y="64" fill="#aab4c3" font-family="Arial" font-size="14" text-anchor="middle">Requirements</text>
+  </g>
+  <path d="M320 310H385" stroke="url(#blue)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M515 310H580" stroke="url(#purple)" stroke-width="4" stroke-linecap="round"/>
+  <text x="450" y="532" fill="#aab4c3" font-family="Arial" font-size="15" text-anchor="middle">Choose based on purpose: speed, structure, validation, query, or transformation.</text>
+</svg>
