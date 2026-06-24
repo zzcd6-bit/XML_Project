@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<researchWebsite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:noNamespaceSchemaLocation="schema.xsd"
+                 title="XML vs JSON in Data Exchange">
+
+    <home>
+        <mainTitle>XML vs JSON in Data Exchange</mainTitle>
+        <subtitle>Comparing structure, validation, performance, and real-world applications</subtitle>
+
+        <intro>
+            这里放 Introduction 的简短内容。可以说明 XML 和 JSON 都是现代系统中常见的数据交换格式。
+        </intro>
+    </home>
+
+    <sections>
+
+        <section id="structure" number="01">
+            <title>Data Structure and Readability</title>
+            <description>
+                这里放 3.1 的内容。主要比较 XML 的 tag-based structure 和 JSON 的 key-value structure。
+            </description>
+
+            <xmlPoint>
+                这里写 XML 的特点，例如 opening and closing tags、self-defined tags、适合复杂文档。
+            </xmlPoint>
+
+            <jsonPoint>
+                这里写 JSON 的特点，例如 key-value pairs、syntax concise、适合轻量数据交换。
+            </jsonPoint>
+
+            <contentHint>
+                这里可以放 XML 和 JSON 的代码对比，例如 student 的例子。
+            </contentHint>
+        </section>
+
+        <section id="validation" number="02">
+            <title>Validation and Data Integrity</title>
+            <description>
+                这里放 3.2 的内容。主要比较 XML 的 DTD/XSD validation 和 JSON Schema validation。
+            </description>
+
+            <xmlPoint>
+                这里写 XML 如何通过 DTD 或 XSD 验证数据结构和数据类型。
+            </xmlPoint>
+
+            <jsonPoint>
+                这里写 JSON 如何通过 JSON Schema 验证 required fields 和 data type。
+            </jsonPoint>
+
+            <contentHint>
+                这里可以放 XSD rule 和 JSON Schema rule 的代码截图或代码块。
+            </contentHint>
+        </section>
+
+        <section id="performance" number="03">
+            <title>Performance and Data Exchange Efficiency</title>
+
+            <description>
+                This section compares XML and JSON in terms of file size, data transfer, processing time, power use, memory usage, and system requirements.
+            </description>
+
+            <xmlPoint>
+                XML usually creates larger files because it uses repeated opening and closing tags. However, XML is still useful when the system needs structured documents, transformation, and strong document meaning.
+            </xmlPoint>
+
+            <jsonPoint>
+                JSON is usually more compact because it uses key-value pairs without repeated closing tags. It is suitable for lightweight transfer, mobile applications, APIs, and IoT sensor data.
+            </jsonPoint>
+
+            <contentHint>
+                This page presents a performance dashboard, comparison table, and final insight about the efficiency of XML and JSON.
+            </contentHint>
+
+            <metrics>
+                <metric format="JSON">
+                    <value>24.7% smaller</value>
+                    <note>In one study, JSON files were smaller than XML files when the same data set was compared.</note>
+                </metric>
+
+                <metric format="XML">
+                    <value>16.7% less flash memory</value>
+                    <note>In some deserialization cases, XML used less flash memory than JSON.</note>
+                </metric>
+            </metrics>
+
+            <performanceTable>
+                <factor name="File Size">
+                    <xml>Usually larger because it uses repeated tags.</xml>
+                    <json>Usually smaller because the syntax is compact.</json>
+                </factor>
+
+                <factor name="Data Transfer">
+                    <xml>Can be slower when the file becomes large.</xml>
+                    <json>Often faster for lightweight transfer.</json>
+                </factor>
+
+                <factor name="Processing Time">
+                    <xml>May need more processing for larger documents.</xml>
+                    <json>Often shorter for simple data exchange.</json>
+                </factor>
+
+                <factor name="Power Use">
+                    <xml>Can use more power when processing larger files.</xml>
+                    <json>Can reduce power use in low-power systems.</json>
+                </factor>
+
+                <factor name="Flash Memory">
+                    <xml>May use less flash memory in some deserialization cases.</xml>
+                    <json>May need more flash memory in some systems.</json>
+                </factor>
+
+                <factor name="Suitable Situation">
+                    <xml>Complex documents, structured exchange, and transformation.</xml>
+                    <json>APIs, mobile apps, sensors, and frequent data transfer.</json>
+                </factor>
+            </performanceTable>
+
+            <finalInsight>
+                JSON is more suitable for high-frequency and lightweight data exchange, while XML is more useful when document structure, transformation, and long-term data meaning are important.
+            </finalInsight>
+        </section>
+
+        <section id="applications" number="04">
+            <title>Use Cases and Real-World Applications</title>
+
+            <description>
+                This section explains how XML and JSON are used in real systems. The choice depends on whether the system needs speed, flexibility, strict structure, validation, or transformation.
+            </description>
+
+            <xmlPoint>
+                XML is suitable for complex document storage, formal data exchange, product catalogs, legal documents, and systems that use XPath, XQuery, or XSLT.
+            </xmlPoint>
+
+            <jsonPoint>
+                JSON is suitable for REST APIs, mobile app data exchange, IoT sensor updates, and NoSQL document databases because it is compact, flexible, and easy to parse.
+            </jsonPoint>
+
+            <contentHint>
+                This page presents use case cards, a format choice table, and a simple decision guide.
+            </contentHint>
+
+            <useCaseGroups>
+                <group format="JSON" title="JSON Use Cases">
+                    <useCase>
+                        <name>REST API</name>
+                        <reason>JSON is compact and easy to use in web applications.</reason>
+                    </useCase>
+
+                    <useCase>
+                        <name>Mobile App Data Exchange</name>
+                        <reason>JSON reduces file size and supports frequent requests.</reason>
+                    </useCase>
+
+                    <useCase>
+                        <name>IoT Sensor Updates</name>
+                        <reason>JSON is useful for small and repeated data messages.</reason>
+                    </useCase>
+
+                    <useCase>
+                        <name>NoSQL Document Database</name>
+                        <reason>Many modern NoSQL systems use JSON documents for flexible records.</reason>
+                    </useCase>
+                </group>
+
+                <group format="XML" title="XML Use Cases">
+                    <useCase>
+                        <name>Complex Document Storage</name>
+                        <reason>XML supports hierarchy, attributes, and document meaning.</reason>
+                    </useCase>
+
+                    <useCase>
+                        <name>Formal Data Exchange</name>
+                        <reason>XML supports structured documents and validation tools.</reason>
+                    </useCase>
+
+                    <useCase>
+                        <name>Product Catalogs</name>
+                        <reason>XML can describe nested product information clearly.</reason>
+                    </useCase>
+
+                    <useCase>
+                        <name>XPath and XSLT Transformation</name>
+                        <reason>XML works well with XPath, XQuery, and XSLT.</reason>
+                    </useCase>
+                </group>
+            </useCaseGroups>
+
+            <formatChoiceTable>
+                <choice need="REST API Response" format="JSON">
+                    <reason>It is compact and easy to use in web applications.</reason>
+                </choice>
+
+                <choice need="Mobile App Data Exchange" format="JSON">
+                    <reason>It reduces file size and supports frequent requests.</reason>
+                </choice>
+
+                <choice need="IoT Sensor Updates" format="JSON">
+                    <reason>It is useful for small and repeated data messages.</reason>
+                </choice>
+
+                <choice need="Complex Document Storage" format="XML">
+                    <reason>It supports hierarchy, attributes, and document meaning.</reason>
+                </choice>
+
+                <choice need="XML Query and Transformation" format="XML">
+                    <reason>It works with XPath, XQuery, and XSLT.</reason>
+                </choice>
+
+                <choice need="Formal Data Exchange" format="XML">
+                    <reason>It supports structured documents and validation tools.</reason>
+                </choice>
+            </formatChoiceTable>
+
+            <decisionGuide>
+                <decision question="Need fast API response?" format="JSON"/>
+                <decision question="Need mobile app communication?" format="JSON"/>
+                <decision question="Need IoT sensor updates?" format="JSON"/>
+                <decision question="Need strict document structure?" format="XML"/>
+                <decision question="Need XPath or XSLT transformation?" format="XML"/>
+                <decision question="Need formal data exchange?" format="XML"/>
+            </decisionGuide>
+
+            <finalInsight>
+                JSON is selected for speed and flexibility, while XML is selected for structure, validation, and transformation.
+            </finalInsight>
+        </section>
+
+    </sections>
+
+    <references>
+        <title>Academic References</title>
+        <description>
+            这里放 APA references。可以把报告 5.0 Reference 的内容整理成引用卡片。
+        </description>
+    </references>
+
+</researchWebsite>
